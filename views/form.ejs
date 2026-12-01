@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Leave a note for the Mini Message Board community." />
+    <title>Write a message — Mini Message Board</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="/" aria-label="Mini Message Board home">
+          <span class="brand-mark" aria-hidden="true">m</span>
+          <span>little notes</span>
+        </a>
+        <a class="back-link" href="/"><span aria-hidden="true">←</span> Back to board</a>
+      </header>
+
+      <main class="form-page">
+        <section class="form-card" aria-labelledby="page-title">
+          <div class="form-card-heading">
+            <span class="form-icon" aria-hidden="true">✳</span>
+            <p class="eyebrow eyebrow-muted">Your words belong here</p>
+            <h1 id="page-title">Leave a little note.</h1>
+            <p class="form-intro">Share a thought, a hello, or something that made your day.</p>
+          </div>
+
+          <form class="message-form" method="POST" action="/new">
+            <div class="form-field">
+              <label for="author">Your name</label>
+              <input
+                type="text"
+                id="author"
+                name="messageUser"
+                placeholder="What should we call you?"
+                autocomplete="name"
+                required
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="message">Your message</label>
+              <textarea
+                id="message"
+                name="messageText"
+                placeholder="Put a little something out into the world..."
+                rows="6"
+                required
+              ></textarea>
+              <span class="field-hint">Keep it kind. Keep it you.</span>
+            </div>
+
+            <button class="button button-primary button-submit" type="submit">
+              Post your message <span aria-hidden="true">↗</span>
+            </button>
+          </form>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <span>Made for the things worth saying.</span>
+        <span class="footer-flower" aria-hidden="true">✳</span>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A little corner of the internet for thoughts worth sharing."
+    />
+    <title>Mini Message Board — A place for your thoughts</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="/" aria-label="Mini Message Board home">
+          <span class="brand-mark" aria-hidden="true">m</span>
+          <span>little notes</span>
+        </a>
+        <a class="button button-small button-outline" href="/new">
+          <span aria-hidden="true">＋</span>
+          New message
+        </a>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="page-title">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> A shared little space</p>
+            <h1 id="page-title">Good thoughts<br />are meant to be <em>shared.</em></h1>
+            <p class="hero-description">
+              A small collection of notes, ideas, and hellos from people like you.
+            </p>
+            <a class="button button-primary" href="/new">
+              Write a message
+              <span class="button-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <span class="art-spark art-spark-one">✳</span>
+            <span class="art-spark art-spark-two">✳</span>
+            <div class="note note-back"></div>
+            <div class="note note-front">
+              <span class="note-line note-line-short"></span>
+              <span class="note-line"></span>
+              <span class="note-line note-line-medium"></span>
+              <span class="note-heart">♡</span>
+            </div>
+            <span class="art-orbit"></span>
+          </div>
+        </section>
+
+        <section class="messages-section" aria-labelledby="messages-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow eyebrow-muted">From the community</p>
+              <h2 id="messages-title">The message board</h2>
+            </div>
+            <span class="message-count">
+              <%= messages.length %> <%= messages.length === 1 ? 'note' : 'notes' %>
+            </span>
+          </div>
+
+          <% if (messages.length === 0) { %>
+            <div class="empty-state">
+              <span class="empty-icon" aria-hidden="true">✳</span>
+              <h3>It’s a little quiet in here.</h3>
+              <p>Be the first to leave a note for the community.</p>
+              <a class="button button-primary" href="/new">Write the first message</a>
+            </div>
+          <% } else { %>
+            <div class="message-grid">
+              <% messages.forEach((message, index) => { %>
+                <article class="message-card">
+                  <div class="message-card-top">
+                    <span class="avatar" aria-hidden="true"><%= message.user.charAt(0).toUpperCase() %></span>
+                    <div class="message-author">
+                      <h3><%= message.user %></h3>
+                      <time datetime="<%= new Date(message.added).toISOString() %>">
+                        <%= message.added.toLocaleString('en-US', {
+                          dateStyle: 'medium',
+                          timeStyle: 'short'
+                        }) %>
+                      </time>
+                    </div>
+                    <span class="card-spark" aria-hidden="true">✳</span>
+                  </div>
+                  <p class="message-preview"><%= message.text %></p>
+                  <a class="text-link" href="/messages/<%= index %>">
+                    Read note <span aria-hidden="true">↗</span>
+                  </a>
+                </article>
+              <% }) %>
+            </div>
+          <% } %>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <span>Made for the things worth saying.</span>
+        <span class="footer-flower" aria-hidden="true">✳</span>
+      </footer>
+    </div>
+  </body>
+</html>
